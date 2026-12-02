@@ -1,0 +1,33 @@
+# Local secrets and environment settings
+.env
+.env.*
+!.env.example
+!.env.sample
+*.local
+*.local.*
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+credentials.json
+token.json
+
+# Apps Script local authentication and project binding
+.clasprc.json
+.clasp.json
+google-apps-script/script-properties.json
+
+# Local tools, dependencies, logs, and backups
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.orig
+*.tmp
+*~

@@ -1,0 +1,236 @@
+.projects-page .projects-page-content { padding: 0; }
+.projects-page .what-we-do { margin: 0; }
+.projects-hero h1 { margin: 0; font: inherit; }
+.projects-hero h1:focus { outline: none; }
+
+.projects-hero.panel {
+  display: block;
+  height: 100svh;
+  min-height: 420px;
+  padding: 0;
+  background: var(--blue);
+}
+
+.projects-hero-intro,
+.hero-projects {
+  position: absolute;
+  margin: 0;
+  color: var(--white);
+  font: 900 6.25vw/1.2 "Inter Tight", sans-serif;
+  letter-spacing: .078125vw;
+  white-space: nowrap;
+}
+
+.projects-hero-intro {
+  top: 17.4074%;
+  left: 4.6875%;
+}
+
+.hero-mark {
+  position: absolute;
+  top: 54.3981%;
+  left: 50%;
+  display: block;
+  width: min(25.2083vw, 44.8148svh);
+  height: auto;
+  aspect-ratio: 484 / 423;
+  transform: translate(-50%, -50%);
+}
+
+.hero-projects {
+  top: 77.4074%;
+  right: 6.5%;
+  text-decoration: none;
+}
+
+.projects-hero-stage > .site-header {
+  position: fixed;
+  z-index: 99999;
+  padding: 0;
+  background: transparent;
+  top: 7.8704svh;
+  left: 3.6979vw;
+  right: 3.6979vw;
+  height: 3.138vw;
+}
+
+.projects-hero-stage > .site-header .logo {
+  width: 13.8021vw;
+  height: 3.138vw;
+}
+
+.projects-hero-stage > .site-header .menu-button {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  align-items: flex-end;
+  justify-content: center;
+  gap: .7292vw;
+  margin-right: -10px;
+}
+
+.projects-hero-stage > .site-header .menu-button span {
+  width: 1.7708vw;
+  height: max(2px, .2083vw);
+  margin-right: 10px;
+}
+
+@media (max-width: 600px) {
+  .projects-hero-stage > .site-header {
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    height: 32px;
+  }
+
+  .projects-hero-stage > .site-header .logo {
+    width: 140px;
+    height: 32px;
+  }
+
+  .projects-hero-stage > .site-header .menu-button { gap: 7px; }
+  .projects-hero-stage > .site-header .menu-button span { width: 22px; }
+
+  .projects-hero-intro,
+  .hero-projects {
+    font-size: clamp(38px, 10.4vw, 62px);
+    letter-spacing: .01em;
+  }
+
+  .projects-hero-intro { top: 20%; left: 24px; }
+  .hero-mark { width: min(48vw, 36svh); }
+  .hero-projects { top: auto; right: 24px; bottom: 18%; }
+}
+
+/* The glass rises with the project's own scroll container. */
+.projects-hero.panel {
+  height: max(1344px, 320svh);
+  overflow: visible;
+}
+.projects-hero-stage {
+  --hero-progress: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--blue);
+}
+.projects-hero-intro { opacity: calc(1 - var(--hero-progress) * .96); }
+.hero-projects { opacity: calc(1 - var(--hero-progress) * .97); }
+.hero-mark { opacity: calc(1 - var(--hero-progress) * .9); }
+.projects-hero-glass {
+  position: absolute;
+  z-index: 1;
+  inset: -8px;
+  background: rgb(255 255 255 / 30%);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  filter: blur(3px);
+  transform: translateY(calc((1 - var(--hero-progress)) * 104%));
+  pointer-events: none;
+}
+.projects-hero-copy {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  color: #fff;
+  opacity: clamp(0, calc((var(--hero-progress) - .12) / .68), 1);
+  transform: translateY(calc((1 - var(--hero-progress)) * 36px));
+  pointer-events: none;
+}
+.projects-hero-copy h2 {
+  position: absolute;
+  top: 14.1667%;
+  left: 5.0521%;
+  margin: 0;
+  font: 900 6.25vw/1.5 "Inter Tight", sans-serif;
+  letter-spacing: .125vw;
+}
+.projects-hero-selected {
+  position: absolute;
+  top: 50.2778%;
+  right: 6.5%;
+  margin: 0;
+  font: 300 1.6667vw/1.5 "Pretendard Variable", sans-serif;
+  letter-spacing: .04167vw;
+}
+.projects-hero-description {
+  position: absolute;
+  top: 71.1111%;
+  left: 5.3125%;
+  right: 10%;
+  font: 500 1.45833vw/1.5 "Pretendard Variable", sans-serif;
+  letter-spacing: .01823vw;
+  word-break: keep-all;
+}
+.projects-hero-description p { margin: 0; }
+@media (max-width: 600px) {
+  .projects-hero-stage { min-height: 680px; }
+  .projects-hero.panel { height: max(2176px, 320svh); }
+  .projects-hero-copy h2 {
+    top: 17%;
+    left: 24px;
+    font-size: clamp(36px, 10.4vw, 62px);
+    line-height: 1.4;
+  }
+  .projects-hero-selected { top: 44%; right: 24px; font-size: 15px; }
+  .projects-hero-description {
+    top: 57%;
+    left: 24px;
+    right: 24px;
+    font-size: clamp(13px, 3.5vw, 17px);
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+  .projects-hero-description p + p { margin-top: .5em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .projects-hero.panel { height: auto; }
+  .projects-hero-stage { --hero-progress: 1; position: relative; }
+}
+
+/* Reveal the next section over the pinned hero, then scroll onward. */
+.projects-hero-stage > .what-we-do {
+  --burst-radius: 0px;
+  --burst-content: 0;
+  position: absolute;
+  z-index: 25;
+  inset: 0;
+  margin: 0;
+  background: #000;
+  clip-path: circle(var(--burst-radius) at 50% 50%);
+}
+.projects-hero-stage > .what-we-do .what-we-do-stage {
+  height: 100%;
+  aspect-ratio: auto;
+  opacity: var(--burst-content);
+  transform: scale(calc(.9 + var(--burst-content) * .1));
+}
+@media (max-width: 600px) {
+  .projects-hero-stage > .what-we-do .what-we-do-stage {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    translate: 0 -50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .projects-page .what-we-do-stage { height: max(600px, 78svh); aspect-ratio: auto; }
+  .projects-hero-stage > .what-we-do .what-we-do-stage {
+    height: 100%; aspect-ratio: auto; top: 0; translate: none;
+  }
+  .projects-page .what-we-do-copy { left: 24px; top: 10%; width: calc(100% - 48px); translate: none; }
+  .projects-page .what-we-do h2 { margin-bottom: 20px; font-size: 16px; }
+  .projects-page .what-we-do-side { font-size: clamp(40px, 11.8vw, 64px); line-height: 1.22; }
+  .projects-page .what-we-do-window { left: 0; top: 33%; width: 100%; height: 49%; }
+  .projects-page .what-we-do-wheel { font-size: 5cqw; transform: perspective(12em) rotateX(var(--wheel-angle, 0deg)) translateZ(0); }
+  .projects-page .what-we-do-wheel li { transform: rotateX(var(--face-angle, 0deg)) translate3d(0, 0, 5em); }
+  .projects-page .what-we-do-pointer { left: 4%; top: 73%; width: 30cqw; height: 26cqw; }
+  .projects-page .what-we-do-tooth { right: 5%; top: 30%; width: 24cqw; height: 24cqw; }
+}
